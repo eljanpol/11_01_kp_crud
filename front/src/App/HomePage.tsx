@@ -1,4 +1,4 @@
-import { useRef, useState } from "react"
+import { use, useEffect, useRef, useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import {
   Boxes,
@@ -64,6 +64,12 @@ const adminSections = [
     }
 ]
 
+type CurrentUser = {
+    id: number
+    name: string
+    role_id: number
+}
+
 type HomeProps = {
   username?: string
   onLogout?: () => void
@@ -71,11 +77,27 @@ type HomeProps = {
 
 export default function HomePage({ username, onLogout }: HomeProps) {
     const navigate = useNavigate()
-
-    username = "Janpol"
+    const [menuOpen, setMenuOpen] = useState(false)
+    const [user, setUser] = useState<CurrentUser>()
     const userRole = "admin"
 
-    const [menuOpen, setMenuOpen] = useState(false)
+    const getUser = async () => {
+        try{
+            const response = await fetch("http://localhost:8000/users/me", { credentials: "include" })
+
+            if (!response.ok){
+            throw new Error("Ошибка сервера: " + response.status)
+            }
+            const data = await response.json()
+            setUser(data)
+        }
+        catch(err){console.log(err)}
+    }
+
+    useEffect (() => { getUser() })
+
+    username = user?.name
+    
     const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
         undefined
     )
