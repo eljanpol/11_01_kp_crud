@@ -57,7 +57,7 @@ const adminSections = [
         icon: SquareChartGantt,
     },
     {
-        to: "/indevelopment",
+        to: "/users",
         title: "Управление пользователями",
         description: "Список всех пользователей, назначение и удаление админов.",
         icon: Users,
