@@ -48,10 +48,6 @@ class CategoryCreate(BaseModel):
     description: str
 
 
-class CategoryGet(BaseModel):
-    id: int
-
-
 class CategoryResponse(BaseModel):
     model_config = ConfigDict(from_attributes=True)
     id: int
