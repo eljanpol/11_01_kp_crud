@@ -81,8 +81,8 @@ class User(Table):
 
     @classmethod
     def change_role(cls, data: UserRoleUpdate):
-        role = Role.get_or_none(id=data.role_name)
-        user = cls.get_or_none(name=data.username)
+        role = Role.get_or_none(id=int(data.role_name))
+        user = cls.get_or_none(id=int(data.username))
 
         if not role or not user:
             raise NotFoundError("User of Role not found")
