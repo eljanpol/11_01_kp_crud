@@ -4,7 +4,7 @@ import datetime
 
 from back.rest_api.hasher import verify_hash, hash_password
 from back.rest_api.jwt_token import decode_jwt
-from back.database.schemas import (UserRegister, UserRoleUpdate, CreateProductSchema, StorageCellCreate, CategoryCreate, CategoryGet, StorageCellGet)
+from back.database.schemas import (UserRegister, UserRoleUpdate, CreateProductSchema, StorageCellCreate, CategoryCreate, StorageCellGet)
 from back.core.exceptions import InvalidRole, NotFoundError, AlreadyExsist
 
 
@@ -43,11 +43,11 @@ class Category(Table):
         return category
 
     @classmethod
-    def get_category(cls, data: CategoryGet):
-        category = cls.get_or_none(id=data.id)
+    def get_category(cls, id: int):
+        category = cls.get_or_none(id=id)
 
         if not category:
-            raise NotFoundError(f"category {data.id} not found")
+            raise NotFoundError(f"category {id} not found")
 
         return category
 
@@ -82,7 +82,7 @@ class User(Table):
     @classmethod
     def change_role(cls, data: UserRoleUpdate):
         role = Role.get_or_none(id=data.role_name)
-        user = cls.get_or_none(id=data.username)
+        user = cls.get_or_none(name=data.username)
 
         if not role or not user:
             raise NotFoundError("User of Role not found")
@@ -103,7 +103,7 @@ class Warehouse(Table):
 
 
 class Suppliers(Table):
-    name = CharField()
+    user = ForeignKeyField(User)
     phone = CharField()
     email = CharField()
     inn = CharField()
@@ -113,7 +113,7 @@ class StorageCell(Table):
     name = CharField()
 
     @classmethod
-    def add_storage_sell(cls, sell: StorageCellCreate):
+    def add_storage_cell(cls, sell: StorageCellCreate):
         cell = cls.get_or_create(
             name=sell.name
         )
@@ -125,11 +125,11 @@ class StorageCell(Table):
         return cls.select()
 
     @classmethod
-    def get_cell(cls, cell: StorageCellGet):
-        cell = cls.get_or_none(name=cell.name)
+    def get_cell(cls, id: int):
+        cell = cls.get_or_none(cls.id==id)
 
         if not cell:
-            raise NotFoundError(f"storage cell {cell.name} not found")
+            raise NotFoundError(f"storage cell {id} not found")
 
         return cell
 
@@ -158,12 +158,12 @@ class Product(Table):
         if not category or not cell:
             raise NotFoundError(f"category or cell not found")
 
-        product = cls.get_or_create(
+        product = cls.create(
             name=product.name,
             category=category,
             description=product.description,
             storage_cell=cell,
-            date_added=datetime.datetime.now
+            date_added=datetime.datetime.now()
         )
 
         return product
@@ -171,11 +171,12 @@ class Product(Table):
     @classmethod
     def change_product_cell(cls, id: int, new_cell: str):
         product = cls.get_or_none(id=id)
+        cell = StorageCell.get_or_none(name=new_cell)
 
-        if not product:
-            raise NotFoundError(f"product {id} not found")
+        if not product or not cell:
+            raise NotFoundError(f"product {id} or cell {new_cell} not found")
 
-        product.storage_cell = new_cell
+        product.storage_cell = cell.name
         product.save()
 
         return product

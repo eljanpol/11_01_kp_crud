@@ -30,11 +30,14 @@ def get_users(current_user=Depends(get_current_user)):
 
 @router.patch("/{user_id}", response_model=UserResponse)
 def change_role(
+    user_id: int,
     data: UserRoleUpdate,
     current_user=Depends(get_current_user)
     ):
 
     if current_user.role.name == "admin":
         User.change_role(data)
+
+        return True
 
     raise HTTPException(403, "User must be a admin")

@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException, Body, Depends
+from fastapi import APIRouter, HTTPException, Body, Depends, Path
 from typing import Optional
 
 from back.database.models import StorageCell
@@ -15,8 +15,8 @@ def get_category_list(current_user=Depends(get_current_user)):
 
 
 @router.get("/{id}", response_model=StorageCellResponse)
-def ger_category(data: StorageCellGet, current_user=Depends(get_current_user)):
-    return StorageCell.get_cell(data)
+def ger_category(id: int = Path(...), current_user=Depends(get_current_user)):
+    return StorageCell.get_cell(id)
 
 
 @router.post("/", response_model=StorageCellResponse)
