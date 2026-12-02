@@ -28,7 +28,7 @@ def get_users(current_user=Depends(get_current_user)):
     raise HTTPException(403, "User must be a admin")
 
 
-@router.patch("/{user_id}", response_model=UserResponse)
+@router.patch("/{user_id}")
 def change_role(
     user_id: int,
     data: UserRoleUpdate,
