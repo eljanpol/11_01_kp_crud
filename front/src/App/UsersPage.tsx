@@ -26,7 +26,6 @@ type User = {
   role_id: number
 }
 
-// Идентификаторы ролей совпадают с порядком их создания в back/database/models.py
 const ROLES = [
   { id: 1, name: "Пользователь" },
   { id: 2, name: "Менеджер" },
