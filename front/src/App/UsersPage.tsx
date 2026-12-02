@@ -94,7 +94,6 @@ export default function UsersPage() {
     setError("")
 
     try {
-      // Бэкенд ищет пользователя и роль по id, поэтому передаём их id строками
       const response = await fetch(`http://localhost:8000/users/${user.id}`, {
         credentials: "include",
         method: "PATCH",
@@ -105,7 +104,6 @@ export default function UsersPage() {
         }),
       })
 
-      // Итог берём из списка на сервере, а не из ответа на запрос
       const freshUsers = await loadUsers()
       const updated = freshUsers?.find((item) => item.id === user.id)
       if (updated && updated.role_id !== roleId) {
