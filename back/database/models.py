@@ -103,7 +103,7 @@ class Warehouse(Table):
 
 
 class Suppliers(Table):
-    name = CharField()
+    user = ForeignKeyField(User)
     phone = CharField()
     email = CharField()
     inn = CharField()
