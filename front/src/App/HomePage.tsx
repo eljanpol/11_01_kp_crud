@@ -79,23 +79,27 @@ export default function HomePage({ username, onLogout }: HomeProps) {
     const navigate = useNavigate()
     const [menuOpen, setMenuOpen] = useState(false)
     const [user, setUser] = useState<CurrentUser>()
-    const userRole = "admin"
 
     const getUser = async () => {
         try{
             const response = await fetch("http://localhost:8000/users/me", { credentials: "include" })
 
             if (!response.ok){
-            throw new Error("Ошибка сервера: " + response.status)
+                navigate("/login")
+                throw new Error("Ошибка сервера: " + response.status)
             }
             const data = await response.json()
             setUser(data)
         }
-        catch(err){console.log(err)}
+        catch(err){
+            console.log(err)
+            navigate("/login")
+        }
     }
 
-    useEffect (() => { getUser() })
+    useEffect (() => { getUser() }, [])
 
+    const userRole = user?.role_id === 3 ? "admin" : "user"
     username = user?.name
     
     const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
