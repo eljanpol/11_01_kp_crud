@@ -36,7 +36,7 @@ CREATE TABLE warehouse (
 -- Поставщики
 CREATE TABLE suppliers (
     id    SERIAL PRIMARY KEY,
-    name  VARCHAR(255) NOT NULL,
+    user_id  VARCHAR(255) NOT NULL references "user"(id),
     phone VARCHAR(255) NOT NULL,
     email VARCHAR(255) NOT NULL,
     inn   VARCHAR(255) NOT NULL
