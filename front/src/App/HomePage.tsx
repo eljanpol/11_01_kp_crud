@@ -29,24 +29,24 @@ import {
 } from "@/components/ui/dropdown-menu"
 
 const sections = [
-  {
-    to: "/products",
-    title: "Список товаров",
-    description: "Все товары на складе: названия, количество и остатки.",
-    icon: List,
-  },
-  {
-    to: "/products/new",
-    title: "Добавить товар",
-    description: "Оформить поступление и внести новый товар в систему.",
-    icon: PackagePlus,
-  },
     {
-    to: "/indevelopment",
-    title: "Удалить товар",
-    description: "Удалить ненужный товар из системы.",
-    icon: PackageMinus,
-    }
+        to: "/products",
+        title: "Список товаров",
+        description: "Все товары на складе: названия, количество и остатки.",
+        icon: List,
+    },
+    {
+        to: "/products/new",
+        title: "Добавить товар",
+        description: "Оформить поступление и внести новый товар в систему.",
+        icon: PackagePlus,
+    },
+        {
+        to: "/indevelopment",
+        title: "Удалить товар",
+        description: "Удалить ненужный товар из системы.",
+        icon: PackageMinus,
+        }
 ]
 
 const adminSections = [
