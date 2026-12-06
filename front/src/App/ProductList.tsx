@@ -1,6 +1,10 @@
-import { useEffect, useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import { Link } from "react-router-dom"
-import { ArrowLeft, ArrowRight, MapPin, PackageOpen } from "lucide-react"
+import { ArrowLeft, ArrowRight, FileText, MapPin, PackageOpen, FileSpreadsheet, FileTypeCorner, FilePenLine} from "lucide-react"
+import { exportProductsToTxt } from "@/shared/txtExport"
+import { exportProductsToExcel } from "@/shared/xlsxExport"
+import { exportProductsToPdf } from "@/shared/pdfExport"
+import { exportProductsToDocx } from "@/shared/docxExport"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -98,6 +102,22 @@ export default function ProductList() {
           </div>
 
           <div className="space-y-2 sm:w-56">
+            <Button variant="ghost" size="sm" asChild onClick={() => exportProductsToTxt(products, "products")}>
+              "Экспорт в .txt"
+              <FileText className="size-4" />
+            </Button>
+            <Button variant="ghost" size="sm" asChild onClick={() => exportProductsToExcel(products, "products")}>
+              "Экспорт в .xlsx"
+              <FileSpreadsheet className="size-4" />
+            </Button>
+            <Button variant="ghost" size="sm" asChild onClick={() => exportProductsToPdf(products, "products")}>
+              "Экспорт в .pdf"
+              <FileTypeCorner className="size-4" />
+            </Button>
+            <Button variant="ghost" size="sm" asChild onClick={() => exportProductsToDocx(products, "products")}>
+              "Экспорт в .docx"
+              <FilePenLine className="size-4" />
+            </Button>
             <Label htmlFor="category-filter">Категория</Label>
             <Select value={selectedCategory} onValueChange={setCategory}>
               <SelectTrigger id="category-filter" className="w-full">
