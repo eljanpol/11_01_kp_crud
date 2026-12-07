@@ -13,8 +13,8 @@ export function exportProductsToExcel(products: Product[], fileName: string) {
     const rows = products.map(product => ({
         "Название": product.name,
         "Описание": product.description,
-        "Категория": product.category,
-        "Ячейка хранения": product.storage_cell,
+        "Категория": product.category.name,
+        "Ячейка хранения": product.storage_cell.name,
         "Дата добавления": new Date(product.date_added).toLocaleString("ru-RU", {
             day: "2-digit",
             month: "2-digit",

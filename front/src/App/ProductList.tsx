@@ -102,19 +102,19 @@ export default function ProductList() {
           </div>
 
           <div className="space-y-2 sm:w-56">
-            <Button variant="ghost" size="sm" asChild onClick={() => exportProductsToTxt(products, "products")}>
+            <Button variant="ghost" size="sm" onClick={() => exportProductsToTxt(products, "products")}>
               "Экспорт в .txt"
               <FileText className="size-4" />
             </Button>
-            <Button variant="ghost" size="sm" asChild onClick={() => exportProductsToExcel(products, "products")}>
+            <Button variant="ghost" size="sm" onClick={() => exportProductsToExcel(products, "products.xlsx")}>
               "Экспорт в .xlsx"
               <FileSpreadsheet className="size-4" />
             </Button>
-            <Button variant="ghost" size="sm" asChild onClick={() => exportProductsToPdf(products, "products")}>
+            <Button variant="ghost" size="sm" onClick={() => exportProductsToPdf(products, "products")}>
               "Экспорт в .pdf"
               <FileTypeCorner className="size-4" />
             </Button>
-            <Button variant="ghost" size="sm" asChild onClick={() => exportProductsToDocx(products, "products")}>
+            <Button variant="ghost" size="sm" onClick={() => exportProductsToDocx(products, "products")}>
               "Экспорт в .docx"
               <FilePenLine className="size-4" />
             </Button>

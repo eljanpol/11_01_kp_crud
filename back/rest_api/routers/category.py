@@ -20,6 +20,6 @@ def ger_category(id: int = Path(...), current_user=Depends(get_current_user)):
     return Category.get_category(id)
 
 
-@router.post("/", response_model=CategoryResponse)
+@router.post("/")
 def create_category(data: CategoryCreate, current_user=Depends(get_current_user)):
 	return Category.create_category(data)
