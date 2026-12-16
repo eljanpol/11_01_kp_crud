@@ -63,7 +63,9 @@ export default function AddProductPage() {
     }
   }
 
-  getCategories()
+  useEffect(() => {
+    getCategories()
+  }, [])
 
   const categories = allCategories.map((category) => category.name)
 
