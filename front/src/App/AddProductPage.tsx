@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, ArrowRight } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -200,6 +200,13 @@ export default function AddProductPage() {
                   <p className="text-sm text-destructive">{errors.cell}</p>
                 )}
               </div>
+
+              <Button variant="ghost" className="w-full" asChild>
+                <Link to="/addstoragecell">
+                <ArrowRight className="size-4" />
+                  Добавить ячейку
+                </Link>
+              </Button>
 
               <Button type="submit" className="w-full">
                 Добавить товар
